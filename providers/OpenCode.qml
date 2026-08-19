@@ -5,6 +5,6 @@ LocalScanner {
   providerName: "OpenCode"
   scannerPath: String(Qt.resolvedUrl("../scripts/opencode_usage_scanner.py")).replace("file://", "")
   scannerArguments: providerSettings && providerSettings.dbPath ? [String(providerSettings.dbPath)] : []
-  scannerProvidesLimits: false
+  scannerProvidesLimits: true
   defaultHelpText: "Run `opencode` once to create its usage database."
 }

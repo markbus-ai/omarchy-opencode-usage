@@ -40,6 +40,7 @@ Item {
     return numberValue(p.totalPrompts) > 0 || numberValue(p.totalSessions) > 0
       || numberValue(p.activeDays) > 0 || Number(p.rateLimitPercent) >= 0
       || Number(p.secondaryRateLimitPercent) >= 0
+      || (p.limits && p.limits.length > 0)
   }
 
   property bool refreshing: opencodeProvider.refreshing || syncRunning
@@ -488,6 +489,7 @@ Item {
       lastRefreshedAtMs: Math.max(provider.lastRefreshedAtMs || 0, root.aggregateUpdatedAtMs || 0),
       usageStatusText: provider.usageStatusText,
       authHelpText: provider.authHelpText,
+      limits: provider.limits || [],
 
       rateLimitPercent: provider.rateLimitPercent,
       rateLimitLabel: provider.rateLimitLabel,

@@ -58,8 +58,10 @@ Panel {
   //
   // Providers with limits report a short rolling window and a longer one.
   // Everything below normalizes them into one record so the meters and the
-  // hero speak a single language. OpenCode has no rate-limit endpoint, so
-  // this section stays empty; the panel reads token totals instead.
+  // hero speak a single language. The OpenCode scanner delivers the three Go
+  // plan windows (Session / Weekly / Monthly) as a limits array; the generic
+  // two-window contract (rateLimitPercent / secondaryRateLimitPercent) is
+  // still honored as a fallback for providers that speak it.
 
   function windowIsLong(text) {
     return text.indexOf("week") >= 0 || text.indexOf("7-day") >= 0 || text.indexOf("seven") >= 0
@@ -97,6 +99,14 @@ Panel {
   function limitWindows(p) {
     if (!p) return []
     var out = []
+    var entries = p.limits
+    if (entries && entries.length > 0) {
+      for (var i = 0; i < entries.length; i++) {
+        var entry = entries[i] || {}
+        out.push(limitWindow(entry.label, entry.percent, entry.resetsAt))
+      }
+      return out
+    }
     if (p.rateLimitPercent >= 0) out.push(limitWindow(p.rateLimitLabel, p.rateLimitPercent, p.rateLimitResetAt))
     if (p.secondaryRateLimitPercent >= 0) out.push(limitWindow(p.secondaryRateLimitLabel, p.secondaryRateLimitPercent, p.secondaryRateLimitResetAt))
     return out
@@ -131,8 +141,8 @@ Panel {
 
   // ---------------------------------------------------------------- content
 
-  // What this is, under the name of the tool it reports on. OpenCode keeps no
-  // plan in its local store, so the hero says the source of the numbers.
+  // What this is, under the name of the tool it reports on. With Go plan
+  // meters the hero says the tier; with local numbers only, the source.
   function heroMeta(p) {
     if (!p) return ""
     if (String(p.usageStatusText || "") !== "") return p.usageStatusText

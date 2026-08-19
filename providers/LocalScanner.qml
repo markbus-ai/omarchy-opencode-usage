@@ -42,6 +42,7 @@ Item {
   property string tierLabel: ""
   property string usageStatusText: ""
   property string authHelpText: defaultHelpText
+  property var limits: []
 
   Process {
     id: scanner
@@ -108,6 +109,7 @@ Item {
       tierLabel = data.tierLabel || ""
       usageStatusText = data.usageStatusText || ""
       authHelpText = data.authHelpText || defaultHelpText
+      limits = Array.isArray(data.limits) ? data.limits : []
     } catch (e) {
       console.error("opencode-usage/" + providerId, "Failed to parse scanner output:", e, raw)
       usageStatusText = providerName + " scan failed"
