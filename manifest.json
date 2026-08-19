@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "markbusai.opencode-usage",
   "name": "OpenCode Usage",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "markbus-ai",
   "license": "MIT",
-  "description": "OpenCode token usage and models in a native Omarchy bar panel.",
+  "description": "OpenCode token usage, models and Go plan subscription meters in a native Omarchy bar panel.",
   "kinds": ["bar-widget"],
   "activation": "on-demand",
   "entryPoints": {
@@ -13,7 +13,7 @@
   },
   "barWidget": {
     "displayName": "OpenCode Usage",
-    "description": "One bar icon and one panel: token usage by day and by model read from your local OpenCode database.",
+    "description": "One bar icon and one panel: token usage by day and by model read from your local OpenCode database, plus Go plan subscription meters.",
     "category": "AI",
     "aliases": ["opencode-usage"],
     "allowMultiple": false,
